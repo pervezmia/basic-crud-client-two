@@ -6,6 +6,7 @@ import Link from "next/link";
 const ProductCard = ({ product }) => {
   // console.log(product);
   const { name, image, category, brand, description, _id } = product;
+  console.log(name);
   return (
     <div>
       <Card className="h-full flex flex-col overflow-hidden">

@@ -1,4 +1,6 @@
 import { Button, Table } from "@heroui/react";
+import AlertDiolog from "./AlertDiolog";
+import Link from "next/link";
 
 export function ProductTable({ products }) {
   return (
@@ -19,8 +21,8 @@ export function ProductTable({ products }) {
                 <Table.Cell>{product.stock}</Table.Cell>
                 <Table.Cell>
                   <div className="flex gap-1.5">
-                    <Button>Edit</Button>
-                    <Button variant="danger">Delete</Button>
+                    <Link href={`/products/${product._id}/edit`}><Button>Edit</Button></Link>
+                    <AlertDiolog productId={product._id}></AlertDiolog>
                   </div>
                 </Table.Cell>
               </Table.Row>

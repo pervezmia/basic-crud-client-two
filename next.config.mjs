@@ -11,13 +11,7 @@ const nextConfig = {
         // pathname: '/**',
         // // search: '',
       },
-      {
-        protocol: 'http',
-        hostname: '**',
-        // port: '',
-        // pathname: '/**',
-        // // search: '',
-      },
+      
     ],
   },
 };

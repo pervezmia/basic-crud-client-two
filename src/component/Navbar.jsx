@@ -1,14 +1,18 @@
+"use client"
+
 import { Avatar, Button } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React from "react";
 
 const Navbar = () => {
+  const pathName = usePathname();
   const navLinks = [
     { path: "/", name: "Home" },
-    { path: "/products", name: "All-Products" },
+    { path: "/all-product", name: "All-products" },
+    { path: "/products", name: "Products" },
     { path: "/products/add", name: "Add Products" },
-    { path: "/about", name: "About" },
   ];
   const navLinksLast = [
     // { path: "/profile", name: "Profile" },
@@ -24,7 +28,7 @@ const Navbar = () => {
           <div className="navbar-center hidden md:flex">
             <ul className="menu menu-horizontal px-1">
               {navLinks.map((link, index) => (
-                <li key={index}>
+                <li key={index} className={pathName === link.path ? "border-b-3 border-purple-500 " : ""}>
                   <Link href={link.path}>
                     <span>{link.name}</span>
                   </Link>
@@ -61,14 +65,14 @@ const Navbar = () => {
                 className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
               >
                 {navLinks.map((link, index) => (
-                  <li key={index}>
+                  <li key={index} className={pathName === link.path ? "border-b-3 border-purple-500" : ""}>
                     <Link href={link.path}>
                       <span>{link.name}</span>
                     </Link>
                   </li>
                 ))}
                 {navLinksLast.map((link, index) => (
-                  <li key={index}>
+                  <li key={index} className={pathName === link.path ? "border-b-3 border-purple-500" : ""}>
                     <Link href={link.path}>
                       <span>{link.name}</span>
                     </Link>
@@ -86,7 +90,7 @@ const Navbar = () => {
           <div className="navbar-end hidden md:flex">
             <ul className="menu menu-horizontal px-1 flex items-center">
               {navLinksLast.map((link, index) => 
-                <li key={index}>
+                <li key={index} className={pathName === link.path ? "border-b-3 border-purple-500" : ""}>
                   <Link href={link.path}>
                     <span>{link.name}</span>
                   </Link>

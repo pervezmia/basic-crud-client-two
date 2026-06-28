@@ -6,7 +6,7 @@ const ProductsPage = async () => {
     const productData = await getAllProducts();
     return (
         <div>
-            <h3 className='text-center my-5'>Products page</h3>
+            <h3 className='text-center my-5'>Products is {productData.length}</h3>
             <ProductTable products = {productData}></ProductTable>
         </div> 
     );
